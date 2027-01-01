@@ -2,7 +2,16 @@
 
 在 OBS 画面上实时显示飞智黑武士 5 Pro 的按键、摇杆和扳机。四个背键悬在两手柄握把之间，即使映射成键盘按键，也能分别显示按下状态。
 
-**[下载 Windows x64 版](https://github.com/don-fon/FlydigiOverlay/releases/latest)** · [接入 OBS](#接入-obs) · [反馈问题](https://github.com/don-fon/FlydigiOverlay/issues)
+**建议先下载精简版。如果打不开或提示缺少 .NET，直接换用完整版，无需单独安装 .NET。**
+
+| Windows x64 下载 | 大小 | 运行条件 |
+| --- | ---: | --- |
+| [精简版](https://github.com/don-fon/FlydigiOverlay/releases/download/v0.1.0/FlydigiOverlay-v0.1.0-win-x64-lite.zip) | 570 KiB | 已安装 .NET 10 Desktop Runtime 和 ASP.NET Core Runtime 10（均为 x64） |
+| [完整版](https://github.com/don-fon/FlydigiOverlay/releases/download/v0.1.0/FlydigiOverlay-v0.1.0-win-x64.zip) | 85 MiB | 已内置 .NET 运行时 |
+
+两个版本功能相同，都需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。如果提示缺少 WebView2，请安装该组件。
+
+[全部版本与校验文件](https://github.com/don-fon/FlydigiOverlay/releases) · [接入 OBS](#接入-obs) · [反馈问题](https://github.com/don-fon/FlydigiOverlay/issues)
 
 ![FlydigiOverlay 示例配置，背键显示 F1 至 F4，M1 和 A 同时高亮，右扳机部分按下](docs/editor.png)
 
@@ -11,10 +20,10 @@
 ## 开始使用
 
 - **平台**　Windows x64，单只黑武士 5 Pro。已验证的设备接口为 `VID_37D7&PID_2401&MI_01`。其他型号和连接模式尚未验证。
-- **运行环境**　发布包已包含 .NET 运行时。桌面编辑器需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。无需安装 Python 或 OBS 插件。
+- **运行环境**　无需安装 Python 或 OBS 插件。
 - **可选功能**　自动读取键名需要飞智空间站的本地配置。已验证空间站 4.2.3.1 的默认安装路径。
 
-从 [Releases](https://github.com/don-fon/FlydigiOverlay/releases/latest) 下载文件名以 `win-x64.zip` 结尾的附件，完整解压到可写目录，双击 `FlydigiOverlay.exe`。请保留同目录中的依赖文件。连接手柄后，先确认窗口底部显示「手柄已连接」。
+任选上方一个 ZIP，完整解压到可写目录，双击 `FlydigiOverlay.exe`。请保留同目录中的依赖文件。切换版本时先从托盘退出程序，将另一个版本解压到新目录。连接手柄后，确认窗口底部显示「手柄已连接」。
 
 ## 接入 OBS
 
@@ -59,7 +68,8 @@
 
 ```powershell
 dotnet test FlydigiOverlay.slnx -c Release
-dotnet publish src/FlydigiOverlay.App -c Release -r win-x64 --self-contained true -o dist/FlydigiOverlay
+dotnet publish src/FlydigiOverlay.App -c Release -r win-x64 --self-contained false -o dist/lite
+dotnet publish src/FlydigiOverlay.App -c Release -r win-x64 --self-contained true -o dist/full
 ```
 
 [架构说明](Architecture.md) · [显示规则](DisplayRequirements.md) · [手柄数据格式](Vader5Pro-HID.md)
