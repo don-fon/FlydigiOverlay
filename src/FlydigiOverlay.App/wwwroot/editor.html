@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<style>
+*{box-sizing:border-box}
+:root{font:13px "Microsoft YaHei UI",sans-serif;color:#202b40;background:#f1f4f9;--blue:#2859e8}
+body{margin:0;display:flex;flex-direction:column;height:100vh;min-height:545px;user-select:none;overflow:auto}
+footer,.row,.toolbar,.group{display:flex;align-items:center;gap:10px}
+h2,h3,p{margin:0}
+h2{font-size:16px}h3{font-size:14px}small,.muted{color:#687791;font-size:12px}
+.push{margin-left:auto}
+.pill{background:#eff3fa;border-radius:18px;font-size:12px;padding:6px 12px;display:flex;align-items:center;gap:7px}
+.pill:before{content:'';width:7px;height:7px;border-radius:50%;background:#a2aec3}
+.online{background:#e6f7f1;color:#087957}.online:before{background:#0eb584}
+main{flex:1;min-height:0;padding:16px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:14px}
+section,aside,footer{background:white;border:1px solid #dfe5ef;border-radius:14px;overflow:hidden}
+section{display:flex;flex-direction:column;color:white;border:0;background:radial-gradient(ellipse at 50% 90%,#26334e 0%,#151b28 68%)}
+.toolbar{padding:17px 20px}
+.editing #edit{margin-left:auto}
+section small{color:#b1bed5}
+button,input,select{font:inherit;border-radius:7px;border:1px solid #cfd7e5;padding:7px 11px;color:inherit;background:white;min-width:0}
+button,select,input[type=checkbox],input[type=color]{cursor:pointer}
+button:hover{background:#eef3ff;color:#2045b7}
+button.primary{background:var(--blue);color:white;border:1px solid var(--blue);font-weight:600}
+button.primary:hover{background:#184ad8}
+button:disabled{opacity:.42;pointer-events:none}
+section button{background:#263149;color:white;border-color:#42506a}
+section .primary{padding:9px 17px}
+#pad{flex:1;min-height:0;display:grid;place-items:center;padding:0 14px}
+#pad{position:relative}
+#backdrop{position:absolute;inset:0;pointer-events:none}
+#pad svg{position:relative;height:100%;width:100%;max-height:100%;overflow:visible}
+.background-mode #pad{background:conic-gradient(#c9d1df 25%,#edf0f6 0 50%,#c9d1df 0 75%,#edf0f6 0) 0 0/24px 24px}
+.background-mode #pad svg{pointer-events:none}
+.background-mode aside>:not(#backgroundPanel){display:none}
+#backgroundPanel p{line-height:1.7;margin:10px 0 17px}
+#bgColor{padding:1px;width:50px;height:31px}
+#bgValue,#bgPercent{font:600 14px Consolas;color:#264eba}
+#bgRange{width:100%;margin:4px 0;padding:0;accent-color:var(--blue);cursor:pointer}
+#transparent{width:100%;margin-top:20px}
+#pad{grid-template-columns:100%;grid-template-rows:100%}
+g[id]{cursor:pointer}
+svg .active .cap,svg .meter,svg .active .logo{fill:var(--accent)}
+svg g[id]:hover .cap{stroke:white;stroke-width:2.4}
+.editing #Home:hover .logo,.editing #Chevron:hover{fill:white}
+#Home,#Chevron{pointer-events:none;cursor:default}
+.editing #Home{pointer-events:bounding-box;cursor:pointer}
+svg .picked .cap{stroke:#8bb7ff;stroke-width:2.3}
+.editing .hidden-key,.editing #Home,.editing #Chevron,.editing #DpadBase{display:inline!important}
+.editing .hidden-key .cap{stroke:#97a7c4;stroke-dasharray:3 2;fill:#172031}
+.editing .hidden-key{opacity:.55}
+.editing .hidden-key:has(.symbol){opacity:.82}
+.editing .hidden-key:hover{opacity:1}
+.editing #Chevron{cursor:pointer;pointer-events:all;stroke:transparent;stroke-width:5}
+.editing #Chevron.mutedPart{fill:none;stroke:#97a7c4;stroke-width:1.4}
+.editing .mutedPart{opacity:.55;stroke-dasharray:4 3}
+.editing #Home.mutedPart .logo{fill:none;stroke:#97a7c4;stroke-width:1.4}
+.editing .mutedPart:hover{opacity:1}
+.editing #pad{background:radial-gradient(#afc3ff17 1px,transparent 1.2px) 50% 50%/16px 16px}
+.bar{padding:12px 18px;color:#c4d2ea;font-size:12px;background:#0f182885;min-height:52px}
+aside{padding:17px;overflow:auto;scrollbar-width:thin}
+.block{border-bottom:1px solid #e6ebf3;padding-bottom:14px;margin-bottom:14px}
+.row{min-height:32px;justify-content:space-between}
+.switch{appearance:none;width:33px;height:19px;border-radius:14px;padding:2px;border:none;background:#c2cbd9;margin:0}
+.switch:checked{background:var(--blue)}
+.switch:before{content:'';display:block;background:white;width:15px;height:15px;border-radius:50%;transition:transform .13s}
+.switch:checked:before{transform:translateX(14px)}
+#color{width:34px;height:22px;padding:1px}
+.segments{display:flex;background:#eef2f8;border-radius:8px;padding:3px;margin:9px 0}
+.segments button{flex:1;background:transparent;border:none;color:#52617b;font-size:12px;padding:6px 0}
+.segments .chosen{background:white;box-shadow:0 1px 4px #172c531a;color:#214fda;font-weight:bold}
+#key{background:#eaf0ff;color:#254dce;border-radius:6px;font:bold 14px "Segoe UI";padding:4px 9px}
+#mode{width:128px}
+#custom,#files{width:100%;margin-top:6px}
+#profile{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:5px}
+#target{font:600 14px "Segoe UI";color:#355080}
+#list{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#list button{padding:4px 9px;font-size:12px}
+footer{margin:14px 20px 0;padding:12px 16px}
+code{font:14px Consolas;color:#19365b}
+.text{color:#3157ad;background:none;border:0;padding:5px}
+#port{width:80px}
+.status{padding:6px 20px;white-space:nowrap}
+#notice{font-size:12px;color:#60708b;white-space:normal;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+<body id="editor">
+<main>
+<section>
+<div class="toolbar"><h2 id="heading">实时预览</h2><small id="count"></small><button class="push" id="background">编辑背景</button><button class="primary" id="edit">编辑显隐</button></div>
+<div id="pad"><div id="backdrop"></div><!--pad--></div>
+<div class="bar group"><span id="guide">点击手柄上的按键，设置它的显示名称</span><button class="push" id="all" hidden>全部显示</button></div>
+</section>
+<aside>
+<div id="backgroundPanel" hidden>
+<h3>OBS 输出背景</h3>
+<p class="muted">背景铺满浏览器源。棋盘格表示透明区域，仅在这里显示。</p>
+<div class="block">
+<label class="row">背景颜色<output class="push" id="bgValue" for="bgColor"></output><input type="color" id="bgColor"></label>
+</div>
+<label class="row" for="bgRange">透明度<output id="bgPercent" for="bgRange"></output></label>
+<input type="range" min="0" max="100" step="1" id="bgRange">
+<div class="row muted"><span>不透明</span><span>全透明</span></div>
+<button id="transparent">恢复全透明</button>
+<p id="colorHint" class="muted">当前为全透明。选择新颜色会切换到不透明，方便查看底色。</p>
+</div>
+<div class="block">
+<label class="row"><h3>同步飞智空间站</h3><input type="checkbox" class="switch" id="sync"></label>
+<small id="profile">正在读取配置</small><select id="files" hidden></select>
+</div>
+<div class="block"><h3>默认键名</h3>
+<div class="segments" id="modes"><button>物理键名</button><button>映射键名</button><button>不显示</button></div>
+<label class="row">按下高亮<input type="color" id="color"></label>
+</div>
+<div id="inspector">
+<div class="row"><h3>单键设置</h3><span id="key">M1</span></div>
+<div class="row muted">空间站映射<span id="target"></span></div>
+<label class="row">键名模式<select id="mode"><option>跟随默认</option><option>物理键名</option><option>映射键名</option><option>不显示键名</option></select></label>
+<input id="custom" maxlength="12" placeholder="自定义映射名（可选）" hidden>
+</div>
+<div id="hiddenPanel" hidden><h3>已隐藏的项目</h3><div id="list"></div></div>
+</aside>
+</main>
+<footer><div><h3>OBS 浏览器源</h3><small>762 × 630 · 60 FPS</small></div>
+<code id="address" class="push"></code><button class="text" id="ports">端口</button>
+<input type="number" id="port" min="1024" max="65535" hidden>
+<button id="preview">打开预览</button><button class="primary" id="copy">复制地址</button></footer>
+<div class="group status">
+<span class="muted">黑武士 5 Pro</span><span class="pill" id="device">等待连接</span>
+<div id="notice">更改自动保存，关闭窗口后继续在托盘运行</div>
+<button id="exit" class="text push">退出程序</button>
+</div>
+<script><!--render--></script><script><!--editor--></script>
+</body></html>

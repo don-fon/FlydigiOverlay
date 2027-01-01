@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 420" width="508" height="420">
+<defs>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#17181b"/><stop offset="1" stop-color="#202739"/></linearGradient>
+ <filter id="inset" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="6" in="SourceAlpha" result="blur"/><feComposite in="SourceAlpha" in2="blur" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".94"/><feComposite in2="edge" operator="in"/><feComposite in2="SourceGraphic" operator="over"/></filter>
+ <style>
+ .cap{fill:#25272b;stroke:#a3a9b2;stroke-width:1.45;stroke-linejoin:round}
+ .label{font:500 15px 'Segoe UI',Arial,sans-serif;fill:#adb6c4;text-anchor:middle;pointer-events:none;user-select:none}
+ .active .cap,.meter{fill:#295aff}.active .cap{stroke:#a0baff}
+ .active .label,.pressed .label{fill:white;font-weight:650}
+ .active .logo{fill:#295aff}.symbol{fill:none;stroke:#edf3ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+ .active .symbol{stroke:white}
+ .ticks{stroke:#606978;stroke-width:7;stroke-dasharray:.55 1.97;fill:none}
+ </style>
+</defs>
+<path d="M97 132 Q102 102 115 98 Q167 72 194 92 H314 Q341 72 393 98 Q406 102 411 132Z" stroke="#85888c" fill="#14151a"/>
+<path d="M254 92 H195 C152 92 103 108 86 137 Q37 244 34 318 Q34 384 86 383 C100 382 121 349 143 320 Q158 299 186 299 H322 Q350 299 365 320 C387 349 408 382 422 383 Q474 384 474 318 Q471 244 422 137 C405 108 356 92 313 92Z" fill="url(#body)" filter="url(#inset)" stroke="#898b91" stroke-width="1.1"/>
+<path id="Chevron" transform="translate(0 8.5)" d="M256.5 159.5L166.5 85.7002L159.5 86.96L256.5 166.5L348 87.1L340.5 85.83L256.5 159.5Z" fill="#2E3035"/>
+<g id="Home" transform="translate(231 100)">
+ <path class="logo" fill="#A8A8A8" fill-rule="evenodd" d="M19.2745 8.0132L0.260052 0.183702L15.919 23.6722L17.0375 21.4352L10.3265 10.2502L15.919 11.3687L20.5474 18.8897L17.0376 25.9092L22.63 40.4497L28.2225 25.9092L25.8693 21.2027L23.9051 24.346L24.867 25.9092L22.63 40.4497L20.3931 25.9092L29.3411 11.3687L34.9336 10.2502L28.2226 21.4352L29.3411 23.6722L45.0001 0.183748L25.9856 8.01325L22.6301 14.7243L19.2745 8.0132Z"/>
+</g>
+<g id="Y" transform="translate(380 146) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">Y</text></g>
+<g id="A" transform="translate(380 204) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">A</text></g>
+<g id="B" transform="translate(409 175) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">B</text></g>
+<g id="X" transform="translate(351 175) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">X</text></g>
+<g id="Z" transform="translate(421 223) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">Z</text></g>
+<g id="C" transform="translate(392 252) rotate(0)"><circle class="cap" r="13.5"/><text class="label" style="font-size:15px" x="0" y="5">C</text></g>
+<g id="L3" transform="translate(133 169) rotate(0)"><circle r="32.5" fill="#1a1c21" stroke="#3e424c" stroke-width="1.5"/><circle class="ticks" r="23.3"/><g class="stick"><circle r="14" class="cap"/><text class="label" style="font-size:12px" x="0" y="4">L3</text></g></g>
+<g id="R3" transform="translate(317 233) rotate(0)"><circle r="32.5" fill="#1a1c21" stroke="#3e424c" stroke-width="1.5"/><circle class="ticks" r="23.3"/><g class="stick"><circle r="14" class="cap"/><text class="label" style="font-size:12px" x="0" y="4">R3</text></g></g>
+<path id="DpadBase" d="M184 219v-21q0-5 5-5h18q5 0 5 5v21h21q5 0 5 5v18q0 5-5 5h-21v21q0 5-5 5h-18q-5 0-5-5v-21h-21q-5 0-5-5v-18q0-5 5-5Z" stroke="#555c68" fill="#181b21"/><g id="Up" transform="translate(198 233) rotate(0)"><circle class="cap" cy="-27" r="13"/><path d="M0 -32 L-5 -27 H-1.5 V-22 H1.5 V-27 H5Z" fill="#bcc4cd" pointer-events="none"/></g>
+<g id="Right" transform="translate(198 233) rotate(90)"><circle class="cap" cy="-27" r="13"/><path d="M0 -32 L-5 -27 H-1.5 V-22 H1.5 V-27 H5Z" fill="#bcc4cd" pointer-events="none"/></g>
+<g id="Down" transform="translate(198 233) rotate(180)"><circle class="cap" cy="-27" r="13"/><path d="M0 -32 L-5 -27 H-1.5 V-22 H1.5 V-27 H5Z" fill="#bcc4cd" pointer-events="none"/></g>
+<g id="Left" transform="translate(198 233) rotate(270)"><circle class="cap" cy="-27" r="13"/><path d="M0 -32 L-5 -27 H-1.5 V-22 H1.5 V-27 H5Z" fill="#bcc4cd" pointer-events="none"/></g>
+<clipPath id="clipLT"><path d="M7 59 Q6 12 26 12 Q42 12 47 50Z"/></clipPath><g id="LT"><g transform="translate(0 0) scale(1 1)"><path class="cap" d="M7 59 Q6 12 26 12 Q42 12 47 50Z"/><rect class="meter" clip-path="url(#clipLT)" x="6" y="59" width="42" height="0" pointer-events="none"/></g><text class="label" style="font-size:15px" x="26" y="41">LT</text></g>
+<g id="LM"><path transform="translate(0 0) scale(1 1)" class="cap" d="M56 21H99Q102 21 103 24L110 45Q111 50 106 50H65Q60 50 60 46L55 25Q54 22 56 21Z"/><text class="label" style="font-size:15px" x="82" y="41">LM</text></g>
+<g id="LB"><path transform="translate(0 0) scale(1 1)" class="cap" d="M9 70L50 61L55 63H84V88H39Q18 88 9 70Z"/><text class="label" style="font-size:15px" x="59" y="79">LB</text></g>
+<g id="Select" transform="translate(191 136) rotate(40)"><title>Select · 视图键</title><rect class="cap" x="-23" y="-10.5" width="46" height="21" rx="10.5"/><path class="symbol" d="M-3.5 -6H8V2H-3.5Z M-8 -2V6H3.5"/></g>
+<g id="Turbo" transform="translate(237 315) rotate(0)"><rect class="cap" style="stroke-width:0.6" x="-13" y="-6" width="26" height="12" rx="6"/><text class="label" style="font-size:10px" x="0" y="3.5">T</text></g>
+<g id="M2"><path transform="translate(0 0) scale(1 1)" class="cap" d="M155 348L156 334Q156 331 159 329L188 309Q191 307 194 310L218 331Q222 334 219 337L209 348Q208 350 204 350L159 353Q154 354 155 348Z"/><text class="label" style="font-size:15px" x="187" y="340">M2</text></g>
+<g id="M4"><path transform="translate(0 0) scale(1 1)" class="cap" d="M138 382L163 370Q165 369 169 369L224 372Q229 372 229 377L231 391Q232 396 227 396L181 393L159 405Q156 406 153 403L138 388Q135 385 138 382Z"/><text class="label" style="font-size:15px" x="185" y="389">M4</text></g>
+<clipPath id="clipRT"><path d="M7 59 Q6 12 26 12 Q42 12 47 50Z"/></clipPath><g id="RT"><g transform="translate(508 0) scale(-1 1)"><path class="cap" d="M7 59 Q6 12 26 12 Q42 12 47 50Z"/><rect class="meter" clip-path="url(#clipRT)" x="6" y="59" width="42" height="0" pointer-events="none"/></g><text class="label" style="font-size:15px" x="482" y="41">RT</text></g>
+<g id="RM"><path transform="translate(508 0) scale(-1 1)" class="cap" d="M56 21H99Q102 21 103 24L110 45Q111 50 106 50H65Q60 50 60 46L55 25Q54 22 56 21Z"/><text class="label" style="font-size:15px" x="426" y="41">RM</text></g>
+<g id="RB"><path transform="translate(508 0) scale(-1 1)" class="cap" d="M9 70L50 61L55 63H84V88H39Q18 88 9 70Z"/><text class="label" style="font-size:15px" x="449" y="79">RB</text></g>
+<g id="Start" transform="translate(317 136) rotate(-40)"><title>Start · 菜单键</title><rect class="cap" x="-23" y="-10.5" width="46" height="21" rx="10.5"/><path class="symbol" d="M-8 -5H8M-8 0H8M-8 5H8"/></g>
+<g id="Fn" transform="translate(271 315) rotate(0)"><rect class="cap" style="stroke-width:0.6" x="-13" y="-6" width="26" height="12" rx="6"/><text class="label" style="font-size:10px" x="0" y="3.5">FN</text></g>
+<g id="M1"><path transform="translate(508 0) scale(-1 1)" class="cap" d="M155 348L156 334Q156 331 159 329L188 309Q191 307 194 310L218 331Q222 334 219 337L209 348Q208 350 204 350L159 353Q154 354 155 348Z"/><text class="label" style="font-size:15px" x="321" y="340">M1</text></g>
+<g id="M3"><path transform="translate(508 0) scale(-1 1)" class="cap" d="M138 382L163 370Q165 369 169 369L224 372Q229 372 229 377L231 391Q232 396 227 396L181 393L159 405Q156 406 153 403L138 388Q135 385 138 382Z"/><text class="label" style="font-size:15px" x="323" y="389">M3</text></g>
+</svg>

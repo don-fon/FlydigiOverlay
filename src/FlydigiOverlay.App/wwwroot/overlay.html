@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>FlydigiOverlay</title>
+<style>
+html,body,svg{width:100%;height:100%;margin:0;display:block;overflow:hidden;background:transparent}
+body{visibility:hidden}
+#backdrop{position:absolute;inset:0;pointer-events:none}
+svg{position:relative}
+svg .active .cap,svg .meter,svg .active .logo{fill:var(--accent)}
+svg .active .cap{stroke:white}
+</style>
+<body><div id="backdrop"></div><!--pad--><script src="/overlay.js"></script></body></html>
